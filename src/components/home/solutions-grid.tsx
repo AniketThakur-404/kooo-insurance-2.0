@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { useUi } from "@/lib/ui-store";
 import { categories, type Category } from "@/content/site";
@@ -296,7 +297,9 @@ export function SolutionsGrid() {
   return (
     <section ref={ref} aria-labelledby="home-solutions-title" className="relative z-10 bg-cloud px-6 py-12 md:px-8 md:py-16">
       <div className="mb-6 flex justify-end">
-        <p className="font-button text-sm text-navy/75">Insurance pages coming soon</p>
+        <Link href="/insurancesolutions" className="border-b border-navy/40 pb-0.5 font-button text-sm text-navy transition-colors hover:border-navy">
+          All insurance solutions →
+        </Link>
       </div>
       {/* Below 1024px the stage bleeds to the screen edges so gallery cards slide off-screen;
           the margin sits on this wrapper because ScrollTrigger moves margins off a pinned element. */}

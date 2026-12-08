@@ -10,7 +10,7 @@ export const industriesB: Industry[] = [
     slug: "places-of-worship-and-community",
     name: "Places of Worship and Community",
     titleWords: ["Worship and", "Community"],
-    image: "/images/photos/pexels-1128317.jpg",
+    image: "/images/photos/ind-page-9.jpg",
     metaDescription:
       "Insurance information for Australian places of worship, community groups, charities and not for profit groups, covering property, liability and volunteers.",
     summary:
@@ -133,7 +133,7 @@ export const industriesB: Industry[] = [
     slug: "accommodation",
     name: "Accommodation",
     titleWords: ["Hotels and", "Guest Stays"],
-    image: "/images/photos/pexels-2290753.jpg",
+    image: "/images/photos/ind-page-10.jpg",
     metaDescription:
       "Insurance information for Australian hotels, motels, serviced apartments and guesthouses, covering property, guest liability, staff and loss of income options.",
     summary:
@@ -251,7 +251,7 @@ export const industriesB: Industry[] = [
     slug: "caravan-parks-and-tourism",
     name: "Caravan Parks and Tourism",
     titleWords: ["Parks and", "Tourism"],
-    image: "/images/photos/pexels-1451040.jpg",
+    image: "/images/photos/ind-page-11.jpg",
     metaDescription:
       "Insurance information for Australian caravan parks, holiday parks, camping grounds and tourism operators, covering cabins, sites, liability and guest risks.",
     summary:
@@ -364,7 +364,7 @@ export const industriesB: Industry[] = [
     slug: "beauty-and-personal-services",
     name: "Beauty and Personal Services",
     titleWords: ["Beauty and", "Personal"],
-    image: "/images/photos/pexels-1020370.jpg",
+    image: "/images/photos/ind-page-12.jpg",
     metaDescription:
       "Insurance information for Australian hairdressers, barbers, beauty salons and personal service businesses, covering treatment, public and product liability.",
     summary:
@@ -480,7 +480,7 @@ export const industriesB: Industry[] = [
     slug: "fitness-and-recreation",
     name: "Fitness and Recreation",
     titleWords: ["Fitness and", "Recreation"],
-    image: "/images/photos/pexels-6230973.jpg",
+    image: "/images/photos/ind-page-13.jpg",
     metaDescription:
       "Insurance information for Australian gyms, fitness studios, personal trainers and sporting organisations, covering liability, equipment and instruction risks.",
     summary:
@@ -593,7 +593,7 @@ export const industriesB: Industry[] = [
     slug: "manufacturing-and-distribution",
     name: "Manufacturing and Distribution",
     titleWords: ["Production", "Distribution"],
-    image: "/images/photos/crane-truck.png",
+    image: "/images/photos/ind-page-14.jpg",
     metaDescription:
       "Insurance information for Australian manufacturers, wholesalers, importers, exporters and warehouse operators, covering products, stock, transit and liability.",
     summary:
@@ -711,7 +711,7 @@ export const industriesB: Industry[] = [
     slug: "property",
     name: "Property",
     titleWords: ["Commercial", "Property"],
-    image: "/images/photos/pexels-32570638.png",
+    image: "/images/photos/ind-page-15.jpg",
     metaDescription:
       "Insurance information for Australian commercial property owners, landlords, property managers and real estate businesses, covering buildings and liability.",
     summary:
@@ -839,7 +839,7 @@ export const industriesB: Industry[] = [
     slug: "agriculture-and-rural",
     name: "Agriculture and Rural",
     titleWords: ["Agriculture", "and Rural"],
-    image: "/images/photos/pexels-8961401.jpg",
+    image: "/images/photos/ind-page-16.jpg",
     metaDescription:
       "Insurance information for Australian farms, hobby farms and rural businesses, covering farm property, machinery, livestock, liability and goods in transit.",
     summary:

@@ -63,7 +63,7 @@ export default function ClaimsPage() {
     <>
       <JsonLd data={[breadcrumbLd(crumbs), faqLd(faqs)]} />
       <Breadcrumbs items={crumbs} />
-      <PageTitle words={["Claims", "Support"]} intro={intro} image="/images/photos/pexels-1128317.jpg" tags={["Help at every step", "Australia-wide"]} />
+      <PageTitle words={["Claims", "Support"]} intro={intro} image="/images/photos/claims-hero.jpg" tags={["Help at every step", "Australia-wide"]} />
 
       <section className="relative z-10 px-6 pb-24 md:px-8 md:pb-32">
         <div className="grid gap-10 border-t border-navy/20 pt-12 lg:grid-cols-[1fr_1.3fr]">
@@ -114,7 +114,7 @@ export default function ClaimsPage() {
       <PageFaqs title="Claims questions" items={faqs} image="/images/photos/pexels-840996.jpg" />
 
       <ImageBand
-        image="/images/photos/pexels-585419.jpg"
+        image="/images/photos/claims-cta.jpg"
         title="We’re with you from the first call."
         text="Claims can be stressful. Our role is to make the process clearer and to support you while the insurer assesses your claim."
         link={{ label: "Contact Kooo", href: "/contact" }}

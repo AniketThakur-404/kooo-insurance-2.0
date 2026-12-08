@@ -8,7 +8,7 @@ export const industriesA: Industry[] = [
     slug: "transport-and-logistics",
     name: "Transport and Logistics",
     titleWords: ["Transport", "Logistics"],
-    image: "/images/photos/pexels-2199293.jpg",
+    image: "/images/photos/ind-page-1.jpg",
     metaDescription:
       "Transport and logistics insurance information for Australian truck operators, owner drivers, fleets and couriers, with general advice and broking from Kooo.",
     summary:
@@ -130,7 +130,7 @@ export const industriesA: Industry[] = [
     slug: "trades-and-construction",
     name: "Trades and Construction",
     titleWords: ["Trades", "Construction"],
-    image: "/images/photos/pexels-4981810.jpg",
+    image: "/images/photos/ind-page-2.jpg",
     metaDescription:
       "Trades and construction insurance information for Australian electricians, plumbers, builders, scaffolders and contractors, with general advice from Kooo.",
     summary:
@@ -246,7 +246,7 @@ export const industriesA: Industry[] = [
     slug: "professional-services",
     name: "Professional Services",
     titleWords: ["Professional", "Services"],
-    image: "/images/photos/pexels-933964.jpg",
+    image: "/images/photos/ind-page-3.jpg",
     metaDescription:
       "Professional services insurance information for Australian consultants, engineers, accountants and IT businesses, with general advice and broking from Kooo.",
     summary:
@@ -354,7 +354,7 @@ export const industriesA: Industry[] = [
     slug: "food-and-hospitality",
     name: "Food and Hospitality",
     titleWords: ["Food and", "Hospitality"],
-    image: "/images/photos/pexels-2290753.jpg",
+    image: "/images/photos/ind-page-4.jpg",
     metaDescription:
       "Food and hospitality insurance information for Australian restaurants, cafés, takeaways, food trucks and caterers, with general advice and broking from Kooo.",
     summary:
@@ -473,7 +473,7 @@ export const industriesA: Industry[] = [
     slug: "grocery-and-retail",
     name: "Grocery and Retail",
     titleWords: ["Grocery and", "Retail"],
-    image: "/images/photos/industry-retail.webp",
+    image: "/images/photos/ind-page-5.jpg",
     metaDescription:
       "Grocery and retail insurance information for Australian grocers, supermarkets, convenience stores, shops and shopping centres, with general advice from Kooo.",
     summary:
@@ -590,7 +590,7 @@ export const industriesA: Industry[] = [
     slug: "fuel-and-automotive",
     name: "Fuel and Automotive",
     titleWords: ["Fuel and", "Automotive"],
-    image: "/images/photos/pexels-30821414.jpg",
+    image: "/images/photos/ind-page-6.jpg",
     metaDescription:
       "Fuel and automotive insurance information for Australian service stations, mechanics, car dealerships and car washes, with general advice and broking from Kooo.",
     summary:
@@ -713,7 +713,7 @@ export const industriesA: Industry[] = [
     slug: "education",
     name: "Education",
     titleWords: ["Education", "and Training"],
-    image: "/images/photos/pexels-8422248.jpg",
+    image: "/images/photos/ind-page-7.jpg",
     metaDescription:
       "Education insurance information for Australian schools, childcare centres, early learning centres and training providers, with general advice from Kooo.",
     summary:
@@ -829,7 +829,7 @@ export const industriesA: Industry[] = [
     slug: "health-and-care",
     name: "Health and Care",
     titleWords: ["Health", "and Care"],
-    image: "/images/photos/industry-healthcare.webp",
+    image: "/images/photos/ind-page-8.jpg",
     metaDescription:
       "Health and care insurance information for Australian aged care, NDIS, disability, allied health and medical providers, with general advice and broking via Kooo.",
     summary:

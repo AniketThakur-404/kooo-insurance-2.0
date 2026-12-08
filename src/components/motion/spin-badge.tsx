@@ -11,8 +11,10 @@ export function SpinBadge({ text = "Protect your tomorrow, today · Kooo Insuran
         <defs>
           <path id="spin-badge-circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
         </defs>
-        <text className="fill-current font-button text-[15px] uppercase tracking-[0.28em]">
-          <textPath href="#spin-badge-circle">{text}</textPath>
+        <text className="fill-current font-button text-[12px] uppercase tracking-[0.18em]">
+          <textPath href="#spin-badge-circle" textLength="476" lengthAdjust="spacing">
+            {text}
+          </textPath>
         </text>
       </svg>
       <svg viewBox="0 0 64 40" className="w-14 md:w-16" fill="none" stroke="currentColor" strokeWidth="3">

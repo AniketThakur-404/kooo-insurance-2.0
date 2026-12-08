@@ -17,11 +17,11 @@
   --color-navy-deep: #06142e;
   --color-slate: #303f46;
   --color-ink: #313131;
-  --color-kooo-green: #15cb8b;
-  /* Darker green for green text on light backgrounds (readable contrast). */
-  --color-kooo-green-dark: #0a6f4c;
-  /* Light tint of the brand green: hover fills, and text on navy panels. */
-  --color-kooo-mint: #b9efdc;
+  --color-kooo-green: #0a1f44;
+  /* Logo blue for accent text on light backgrounds. */
+  --color-kooo-green-dark: #0a1f44;
+  /* White tint: hover fills, and text on navy panels. */
+  --color-kooo-mint: #ffffff;
   --color-cloud: #eeeeee;
   --color-cream: #f8f6ee;
   --color-steel: #5d6068;
@@ -65,7 +65,7 @@
 }
 
 :root {
-  /* Kooo light theme: navy #0a1f44, green #15cb8b, cloud #eeeeee, ink #313131 */
+  /* Kooo light theme: logo navy #0a1f44, white #ffffff, cloud #eeeeee, ink #313131 */
   --background: #eeeeee;
   --foreground: #313131;
   --card: #ffffff;
@@ -78,8 +78,8 @@
   --secondary-foreground: #0a1f44;
   --muted: #eeeeee;
   --muted-foreground: #5d6068;
-  --accent: #15cb8b;
-  --accent-foreground: #0a1f44;
+  --accent: #0a1f44;
+  --accent-foreground: #ffffff;
   --destructive: oklch(0.577 0.245 27.325);
   --border: #dedede;
   --input: #d4d4d4;

@@ -56,7 +56,7 @@ export const categories: Category[] = [
       "Safeguard your company with protection for liability, property, vehicles, and staff across Australia. Our business insurance solutions are designed to support companies of all sizes, from small businesses to large enterprises. We help you manage everyday risks so you can focus on growth and long-term success.",
     intro:
       "Every business is different, but risks are universal. Our business insurance solutions support companies across Australia with protection for liability, property, people, and operations.",
-    image: "/images/photos/pexels-933964.jpg",
+    image: "/images/photos/category-business.jpg",
     items: [
       { title: "Business Package Insurance", description: "Flexible cover combining property, liability, and business interruption in one policy, keeping SMEs across Australia protected from day-to-day risks." },
       { title: "Public Liability Insurance", description: "Protects your business if a customer, supplier, or member of the public suffers injury or property damage anywhere in Australia." },
@@ -89,7 +89,7 @@ export const categories: Category[] = [
       "Insurance designed for builders, developers, and tradies including electricians, plumbers, scaffolders, roofers, and contractors across Australia. Our cover protects tools, vehicles, people, and projects, helping you stay compliant and secure on and off the worksite. Whether you are on residential, commercial, or large-scale sites, we make sure you are protected.",
     intro:
       "Every trade and construction business is different, but risks are universal. Our solutions protect tradies, builders, and contractors across Australia with cover for liability, tools, vehicles, people, and projects.",
-    image: "/images/photos/pexels-4981810.jpg",
+    image: "/images/photos/category-trades.jpg",
     items: [
       { title: "Contract Works Insurance", description: "Covers building and construction projects against damage, theft, or loss during construction across Australia." },
       { title: "Public Liability Insurance", description: "Protects tradies and contractors if a third party suffers injury or property damage as a result of your work." },
@@ -116,7 +116,7 @@ export const categories: Category[] = [
       "Comprehensive protection for trucks, vans, utes, and full fleets operating across Australia. Our truck and fleet insurance covers accidents, liability, damage, and downtime to help keep your vehicles and drivers on the road. Whether you manage a single prime mover or a national fleet, we’ll provide cover that supports your operations and keeps your business moving.",
     intro:
       "Every transport business is different, but risks are universal. Our truck and fleet insurance solutions support operators across Australia with protection for vehicles, drivers, goods, and operations.",
-    image: "/images/photos/pexels-2199293.jpg",
+    image: "/images/photos/category-truck-fleet.jpg",
     items: [
       { title: "Commercial Motor Insurance", description: "Covers individual business vehicles such as trucks, vans, and utes against accidents, theft, and damage across Australia." },
       { title: "Fleet Insurance", description: "Flexible cover for multiple vehicles under one policy, making it easier and more cost-effective to protect trucks, vans, and company cars." },
@@ -141,7 +141,7 @@ export const categories: Category[] = [
       "Niche protection for high-value assets, title risks, guarantees, wineries, fine art, and global exposures. Our specialty insurance solutions are designed for unique situations that require advanced protection and expertise. Whether you need cover for rare assets or international exposures, we’ll help you safeguard against complex risks with confidence.",
     intro:
       "Every industry has specialised risks, and our specialty insurance solutions help protect businesses across Australia with cover for technology, projects, events, and more.",
-    image: "/images/photos/pexels-32570638.png",
+    image: "/images/photos/category-specialty.jpg",
     items: [
       { title: "Event Insurance", description: "Provides cover for events such as weddings, concerts, festivals, exhibitions, and conferences. Protects against cancellations, liability claims, or property damage during events across Australia." },
       { title: "Technology and Startup Insurance", description: "Insurance designed for IT companies, SaaS providers, and startups, covering liability, data risks, and operational disruptions." },
@@ -172,7 +172,7 @@ export const categories: Category[] = [
       "Specialised cover for industries such as NDIS providers, aged care, disability care, hospitality, retail, healthcare, education, and transport. Our industry insurance solutions are built to address sector-specific risks and requirements, giving you protection that supports your operations. We provide cover for property, staff, stock, and liability so you can focus on serving your community.",
     intro:
       "Every industry faces unique risks. Our insurance solutions support businesses and organisations across Australia with cover that is built to meet the needs of different sectors.",
-    image: "/images/photos/pexels-2290753.jpg",
+    image: "/images/photos/category-industry.jpg",
     items: [
       { title: "Petrol Stations and Service Stations", description: "Cover for fuel stations including property, liability, stock, and equipment across Australia, protecting against fire, leaks, and customer risks." },
       { title: "Restaurants, Cafes and Food Trucks", description: "Insurance for hospitality operators, including property, liability, equipment breakdown, and business interruption." },
@@ -205,7 +205,7 @@ export const categories: Category[] = [
       "Protect your home, car, valuables, and lifestyle with reliable cover across Australia. Our personal insurance solutions give you peace of mind by covering the things that matter most, from your property and possessions to your family’s financial security. With flexible options, we help you stay protected today and prepared for tomorrow.",
     intro:
       "Every household is different, but risks are universal. Our personal insurance solutions support individuals and families across Australia with cover for property, vehicles, and valuables.",
-    image: "/images/photos/pexels-7579041.jpg",
+    image: "/images/photos/category-personal-family.jpg",
     items: [
       { title: "Home Insurance", description: "Covers your home and fixtures against fire, storm, flood, and accidental damage, ensuring your property is protected across Australia." },
       { title: "Contents Insurance", description: "Protects household belongings such as furniture, electronics, and personal items against theft, fire, and damage." },
@@ -251,15 +251,15 @@ export const home = {
     "At Kooo Insurance, we provide a wide range of insurance solutions to protect what matters most, from business operations to personal assets.",
   // Headings from the home page, paired with Kooo's own lines from the About page.
   whyChooseUs: [
-    { title: "Friendly Support", text: "Personal service backed by strong insurer relationships.", image: "/images/photos/pexels-840996.jpg" },
+    { title: "Friendly Support", text: "Personal service backed by strong insurer relationships.", image: "/images/photos/why-friendly-support.jpg" },
     { title: "Clear and Simple", text: "We do not expect you to speak the language of insurance. That is our job.", image: "/images/photos/pexels-6230973.jpg" },
-    { title: "Expert guidance", text: "Nationwide coverage with local understanding, and solutions designed to keep you growing, building, and moving forward.", image: "/images/photos/pexels-933964.jpg" },
-    { title: "Trusted Insurers", text: "A broad panel of insurers delivering protection for businesses and families nationwide.", image: "/images/photos/pexels-327540.jpg" },
+    { title: "Expert guidance", text: "Nationwide coverage with local understanding, and solutions designed to keep you growing, building, and moving forward.", image: "/images/photos/why-expert-guidance.jpg" },
+    { title: "Trusted Insurers", text: "A broad panel of insurers delivering protection for businesses and families nationwide.", image: "/images/photos/why-trusted-insurers.jpg" },
   ],
   serviceSteps: [
-    { title: "Tell us what needs cover", text: "Describe your business or household, what you want to protect and when you need cover to start.", image: "/images/photos/pexels-1128317.jpg" },
-    { title: "Talk through the options", text: "Discuss the available policies with your broker, including limits, exclusions and excesses.", image: "/images/photos/pexels-585419.jpg" },
-    { title: "Choose your cover", text: "Confirm your choice with your broker. Keep your policy documents handy and tell us when your circumstances change.", image: "/images/photos/pexels-8961401.jpg" },
+    { title: "Tell us what needs cover", text: "Describe your business or household, what you want to protect and when you need cover to start.", image: "/images/photos/step-tell-us.jpg" },
+    { title: "Talk through the options", text: "Discuss the available policies with your broker, including limits, exclusions and excesses.", image: "/images/photos/step-talk-options.jpg" },
+    { title: "Choose your cover", text: "Confirm your choice with your broker. Keep your policy documents handy and tell us when your circumstances change.", image: "/images/photos/step-choose-cover.jpg" },
   ],
   insurersTitle: { lead: "Insurers and underwriting agencies", accent: "we work with" },
   insurersText:
@@ -312,11 +312,11 @@ export const about = {
   ],
   /** One photo per `workWith` group, in the same order. */
   workWithImages: [
-    "/images/photos/pexels-933964.jpg",
-    "/images/photos/pexels-4981810.jpg",
-    "/images/photos/pexels-2696064.jpg",
-    "/images/photos/pexels-30821414.jpg",
-    "/images/photos/pexels-8422248.jpg",
+    "/images/photos/about-work-business.jpg",
+    "/images/photos/about-work-trades.jpg",
+    "/images/photos/about-work-industry.jpg",
+    "/images/photos/about-work-families.jpg",
+    "/images/photos/about-work-community.jpg",
   ],
   whyIntro:
     "At Kooo, we do not expect you to speak the language of insurance. That is our job. What we offer is:",
@@ -332,7 +332,7 @@ export const about = {
   },
   images: [
     "/images/photos/pexels-840996.jpg",
-    "/images/photos/pexels-1128317.jpg",
+    "/images/photos/about-kooo-home.jpg",
     "/images/photos/crane-truck.png",
     "/images/photos/pexels-585419.jpg",
   ],

@@ -9,8 +9,8 @@ import { RollText } from "@/components/motion/roll-text";
 import { FacebookIcon, InstagramIcon } from "@/components/ui/social-icons";
 
 const pages = [
-  { label: "Insurance" },
-  { label: "Industries" },
+  { label: "Insurance", href: "/insurancesolutions" },
+  { label: "Industries", href: "/industries" },
   { label: "Claims", href: "/claims" },
   { label: "About Kooo", href: "/about" },
   { label: "Referral Partners", href: "/referral-partners" },
@@ -71,13 +71,13 @@ export function SiteFooter() {
     <footer ref={ref} className="bg-cloud p-2 sm:p-3 md:p-4">
       <div
         data-footer-panel
-        className="origin-bottom bg-[linear-gradient(115deg,#15cb8b_0%,#b9efdc_38%,#d6dbe1_72%,#eeeeee_100%)] p-2 will-change-transform md:p-2.5"
+        className="origin-bottom bg-[linear-gradient(115deg,#0a1f44_0%,#ffffff_55%,#eeeeee_100%)] p-2 will-change-transform md:p-2.5"
       >
         <div className="overflow-hidden bg-navy text-white">
           <div data-footer-inner className="px-6 pb-6 pt-8 will-change-transform md:px-10 md:pt-10">
             <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.1fr_1fr_1fr_1.1fr]">
               <div>
-                <RingsMark color="#b9efdc" className="-ml-4 h-28 w-48 md:h-36 md:w-60" />
+                <RingsMark color="#ffffff" className="-ml-4 h-28 w-48 md:h-36 md:w-60" />
                 <p className="mt-2 max-w-60 font-heading text-2xl leading-snug text-kooo-mint">{tagline}</p>
               </div>
 
@@ -100,11 +100,16 @@ export function SiteFooter() {
               </nav>
 
               <div>
-                <p className="mb-3 text-base text-white/70">Insurance solutions · Coming soon</p>
+                <p className="mb-3 text-base text-white/70">Insurance solutions</p>
                 <ul className="space-y-2">
                   {categories.map((c) => (
                     <li key={c.slug}>
-                      <span className="text-base text-white/75 md:text-[17px]">{c.name}</span>
+                      <Link
+                        href={`/${c.slug}`}
+                        className="text-base text-white/75 transition-colors hover:text-white md:text-[17px]"
+                      >
+                        {c.name}
+                      </Link>
                     </li>
                   ))}
                 </ul>

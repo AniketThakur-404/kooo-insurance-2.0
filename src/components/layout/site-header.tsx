@@ -11,8 +11,8 @@ import { RollText } from "@/components/motion/roll-text";
 import { cn } from "@/lib/utils";
 
 const menuLinks = [
-  { label: "Insurance" },
-  { label: "Industries" },
+  { label: "Insurance", href: "/insurancesolutions" },
+  { label: "Industries", href: "/industries" },
   { label: "Claims", href: "/claims" },
   { label: "About Kooo", href: "/about" },
   { label: "Contact", href: "/contact" },
@@ -183,12 +183,18 @@ export function SiteHeader() {
           </nav>
           <div className="self-end">
             <p data-menu-fade className="mb-4 text-sm uppercase tracking-[0.2em] text-white/70">
-              Insurance solutions · Coming soon
+              Insurance solutions
             </p>
             <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
               {categories.map((c) => (
                 <li key={c.slug} data-menu-fade>
-                  <span className="text-lg text-white/75 md:text-xl">{c.name}</span>
+                  <Link
+                    href={`/${c.slug}`}
+                    onClick={() => setMenuOpen(false)}
+                    className="text-lg text-white/75 transition-colors hover:text-white md:text-xl"
+                  >
+                    {c.name}
+                  </Link>
                 </li>
               ))}
             </ul>

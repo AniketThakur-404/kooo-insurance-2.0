@@ -29,7 +29,7 @@ export default function ContactPage() {
       <PageTitle
         words={["Let’s", "Talk"]}
         intro={`${contactPage.title} ${contactPage.subtitle}`}
-        image="/images/photos/pexels-1451040.jpg"
+        image="/images/photos/contact-hero.jpg"
         tags={["Business and personal", "Australia-wide"]}
       />
 
@@ -103,7 +103,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <ImageBand image={contactPage.image} title={contactPage.closing} />
+      <ImageBand image="/images/photos/contact-cta.jpg" title={contactPage.closing} />
     </>
   );
 }
