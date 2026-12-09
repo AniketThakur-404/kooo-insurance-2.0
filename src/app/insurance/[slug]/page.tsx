@@ -11,7 +11,6 @@ import { ChecklistPanel, PageFaqs, RelatedCards, SectionIntro, Statement, TileLi
 import { Breadcrumbs } from "@/components/detail/breadcrumbs";
 import { JsonLd, breadcrumbLd, faqLd } from "@/components/detail/json-ld";
 import { QuoteAside } from "@/components/detail/quote-aside";
-import { ScrollMarquee } from "@/components/motion/scroll-marquee";
 import { pagePhotos } from "@/content/images";
 
 export function generateStaticParams() {
@@ -50,7 +49,6 @@ export default async function ProductPage({ params }: PageProps<"/insurance/[slu
   });
 
   const [overviewImg, whoImg, panelImg, helpImg, faqImg] = pagePhotos(product.slug, 5, [product.image]);
-  const marquee = [product.name, ...product.relatedProducts.flatMap((slug) => getProduct(slug)?.name ?? [])];
 
   return (
     <>
@@ -87,7 +85,6 @@ export default async function ProductPage({ params }: PageProps<"/insurance/[slu
         items={product.options}
       />
 
-      <ScrollMarquee items={marquee} />
 
       <ChecklistPanel
         image={panelImg}

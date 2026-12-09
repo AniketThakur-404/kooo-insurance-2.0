@@ -1,6 +1,5 @@
 import { categories, type Category } from "@/content/site";
 import { getProduct, productForCoverItem, productHref, productsInCategory } from "@/content/catalogue";
-import { ScrollMarquee } from "@/components/motion/scroll-marquee";
 import { pagePhotos } from "@/content/images";
 import { PageTitle } from "@/components/sections/page-title";
 import { ListRows } from "@/components/sections/list-rows";
@@ -32,7 +31,6 @@ export function CategoryPage({ category }: { category: Category }) {
       <section className="relative z-10 px-6 py-24 md:px-8 md:py-32">
         <ListRows items={rows} />
       </section>
-      <ScrollMarquee items={category.items.slice(0, 6).map((i) => i.title)} />
       <RelatedCards title="More in this category" text="Read more about these products." cards={moreProducts} />
       <ImageBand image={pagePhotos(category.slug, 1, [category.image])[0]} rotating={{ prefix: "Also explore:", items: others }} />
       <CtaBand title={category.cta.title} text={category.cta.text} />

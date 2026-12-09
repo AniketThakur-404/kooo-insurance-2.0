@@ -53,21 +53,59 @@ export function Statement({ label, text, image }: { label: string; text: string;
 }
 
 /** Tiles that fill navy on hover; with an image, a pinned parallax photo sits beside them. */
-export function TileList({ title, text, items, image }: { title: string; text?: string; items: string[]; image?: string }) {
+export function TileList({
+  title,
+  text,
+  items,
+  image,
+  itemImages,
+  itemDetails,
+}: {
+  title: string;
+  text?: string;
+  items: string[];
+  image?: string;
+  itemImages?: string[];
+  itemDetails?: string[];
+}) {
   const tiles = (
     <Reveal stagger={0.06} className={cn("grid gap-3 sm:grid-cols-2", !image && "lg:grid-cols-3")}>
-      {items.map((item, i) => (
-        <div
-          key={item}
-          className="group relative flex min-h-28 items-end justify-between gap-6 overflow-hidden border border-navy/20 bg-white/40 p-5 transition-colors duration-500 hover:text-white md:min-h-36 md:p-6"
-        >
-          <span aria-hidden className="absolute inset-0 origin-bottom scale-y-0 bg-navy transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100" />
-          <span className="relative font-heading text-xl leading-snug text-navy transition-colors duration-500 group-hover:text-white md:text-2xl">{item}</span>
-          <span className="relative self-start text-sm tabular-nums text-navy/60 transition-colors duration-500 group-hover:text-kooo-mint">
-            {String(i + 1).padStart(2, "0")}
-          </span>
-        </div>
-      ))}
+      {items.map((item, i) => {
+        const cardImg = itemImages?.[i];
+        const cardDetail = itemDetails?.[i];
+        return (
+          <div
+            key={item}
+            className={cn(
+              "group relative flex min-h-28 flex-col justify-between gap-4 overflow-hidden border border-navy/20 p-5 transition-colors duration-500 hover:text-white md:min-h-36 md:p-6",
+              cardImg ? "min-h-52 bg-navy text-white md:min-h-60" : "bg-white/40",
+            )}
+          >
+            {cardImg && (
+              <>
+                <Image src={cardImg} alt="" fill sizes="(min-width: 1024px) 28vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+                <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/35 to-navy/20" />
+              </>
+            )}
+            <span aria-hidden className="absolute inset-0 origin-bottom scale-y-0 bg-navy transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100" />
+            <div className="relative flex items-start justify-end">
+              <span className={cn("text-sm tabular-nums transition-colors duration-500", cardImg ? "text-white/80 group-hover:text-kooo-mint" : "text-navy/60 group-hover:text-kooo-mint")}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+            </div>
+            <div className="relative mt-auto space-y-2">
+              {cardDetail && (
+                <p className="translate-y-2 text-sm leading-relaxed text-white/85 opacity-0 transition-[opacity,translate] duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                  {cardDetail}
+                </p>
+              )}
+              <span className={cn("block font-heading text-xl leading-snug transition-colors duration-500 md:text-2xl", cardImg ? "text-white" : "text-navy group-hover:text-white")}>
+                {item}
+              </span>
+            </div>
+          </div>
+        );
+      })}
     </Reveal>
   );
 
