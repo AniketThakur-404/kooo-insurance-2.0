@@ -17,9 +17,9 @@ export function Industries() {
   const [active, setActive] = useState(0);
 
   return (
-    <section aria-labelledby="industries-title" className="relative z-10 bg-cloud px-6 py-16 md:px-8 md:py-24">
-      <SectionHeading id="industries-title" lead="Industries" accent="we support" />
-      <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-3 md:mt-14 md:h-[clamp(24rem,38vw,32rem)] md:flex-row md:gap-4">
+    <section aria-labelledby="industries-title" className="relative z-10 bg-cloud py-16 md:py-24">
+      <SectionHeading id="industries-title" lead="Industries" accent="we support" className="px-6 md:px-8" />
+      <div className="mt-10 flex w-full flex-col gap-3 md:mt-14 md:h-[clamp(24rem,38vw,32rem)] md:flex-row md:gap-4">
         {industries.map((industry, index) => {
           const open = index === active;
           return (

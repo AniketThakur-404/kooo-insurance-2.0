@@ -57,6 +57,13 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
     "/images/photos/trades-opt-7.jpg",
     "/images/photos/trades-opt-8.jpg",
   ];
+  const professionalOptionImages = [
+    "/images/photos/professional-opt-1.jpg",
+    "/images/photos/professional-opt-2.jpg",
+    "/images/photos/professional-opt-3.jpg",
+    "/images/photos/professional-opt-4.jpg",
+    "/images/photos/professional-opt-5.jpg",
+  ];
   const insuranceRows = industry.insurance.map((item, i) => ({
     title: item.title,
     description: item.text,
@@ -66,9 +73,11 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         ? transportOptionImages[i]
         : industry.slug === "trades-and-construction" && tradesOptionImages[i]
           ? tradesOptionImages[i]
-          : item.product
-            ? getProduct(item.product)?.image
-            : undefined,
+          : industry.slug === "professional-services" && professionalOptionImages[i]
+            ? professionalOptionImages[i]
+            : item.product
+              ? getProduct(item.product)?.image
+              : undefined,
   }));
   const [whoImg, panelImg, helpImg, faqImg] = pagePhotos(industry.slug, 4, [industry.image]);
 
@@ -81,7 +90,9 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
           ? transportOptionImages[idx]
           : industry.slug === "trades-and-construction" && tradesOptionImages[idx]
             ? tradesOptionImages[idx]
-            : p?.image;
+            : industry.slug === "professional-services" && professionalOptionImages[idx]
+              ? professionalOptionImages[idx]
+              : p?.image;
       return p && image ? [{ title: p.name, text: p.summary, href: productHref(p.slug), image, tag: "Insurance" }] : [];
     });
   const industryCards: RelatedCard[] = industry.relatedIndustries.flatMap((slug) => {

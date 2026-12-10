@@ -86,11 +86,11 @@ export function SiteFooter() {
                   {pages.map((p) => (
                     <li key={p.label}>
                       {p.href ? (
-                        <Link href={p.href} className="group inline-block text-xl text-kooo-mint md:text-2xl">
+                        <Link href={p.href} className="group inline-block text-base text-kooo-mint md:text-[17px]">
                           <RollText text={p.label} />
                         </Link>
                       ) : (
-                        <span className="text-xl text-kooo-mint/75 md:text-2xl">
+                        <span className="text-base text-kooo-mint/75 md:text-[17px]">
                           {p.label} <span className="ml-1 text-xs text-white/70">Coming soon</span>
                         </span>
                       )}

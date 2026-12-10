@@ -35,12 +35,11 @@ export function WhyChoose({ title, accent, intro, items, feature }: WhyChoosePro
         {items.map((item) => (
           <figure key={item.title} className={`group ${slide}`}>
             <ImageReveal src={item.image} sizes={photoSizes} className="aspect-[4/3]" />
-            <figcaption className="mt-4 flex items-start justify-between gap-4 md:mt-5">
+            <figcaption className="mt-4 md:mt-5">
               <div>
                 <h3 className="text-[clamp(1.375rem,2vw,1.875rem)] leading-tight">{item.title}</h3>
                 <p className="mt-2 max-w-[36ch] text-base leading-relaxed text-muted-foreground lg:text-lg">{item.text}</p>
               </div>
-              <span aria-hidden className="mt-2.5 size-1.5 shrink-0 bg-kooo-green-dark" />
             </figcaption>
           </figure>
         ))}
