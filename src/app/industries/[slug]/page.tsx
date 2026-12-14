@@ -75,6 +75,33 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
     "/images/photos/food-hospitality-opt-6.jpg",
     "/images/photos/food-hospitality-opt-7.jpg",
   ];
+  const groceryRetailOptionImages = [
+    "/images/photos/grocery-retail-opt-1.jpg",
+    "/images/photos/grocery-retail-opt-2.jpg",
+    "/images/photos/grocery-retail-opt-3.jpg",
+    "/images/photos/grocery-retail-opt-4.jpg",
+    "/images/photos/grocery-retail-opt-5.jpg",
+    "/images/photos/grocery-retail-opt-6.jpg",
+    "/images/photos/grocery-retail-opt-7.jpg",
+    "/images/photos/grocery-retail-opt-8.jpg",
+  ];
+  const fuelAutomotiveOptionImages = [
+    "/images/photos/fuel-automotive-opt-1.jpg",
+    "/images/photos/fuel-automotive-opt-2.jpg",
+    "/images/photos/fuel-automotive-opt-3.jpg",
+    "/images/photos/fuel-automotive-opt-4.jpg",
+    "/images/photos/fuel-automotive-opt-5.jpg",
+    "/images/photos/fuel-automotive-opt-6.jpg",
+    "/images/photos/fuel-automotive-opt-7.jpg",
+    "/images/photos/fuel-automotive-opt-8.jpg",
+  ];
+  const educationOptionImages = [
+    "/images/photos/education-opt-1.jpg",
+    "/images/photos/education-opt-2.jpg",
+    "/images/photos/education-opt-3.jpg",
+    "/images/photos/education-opt-4.jpg",
+    "/images/photos/education-opt-5.jpg",
+  ];
   const insuranceRows = industry.insurance.map((item, i) => ({
     title: item.title,
     description: item.text,
@@ -88,9 +115,15 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
             ? professionalOptionImages[i]
             : industry.slug === "food-and-hospitality" && foodHospitalityOptionImages[i]
               ? foodHospitalityOptionImages[i]
-              : item.product
-              ? getProduct(item.product)?.image
-              : undefined,
+              : industry.slug === "grocery-and-retail" && groceryRetailOptionImages[i]
+                ? groceryRetailOptionImages[i]
+                : industry.slug === "fuel-and-automotive" && fuelAutomotiveOptionImages[i]
+                  ? fuelAutomotiveOptionImages[i]
+                  : industry.slug === "education" && educationOptionImages[i]
+                    ? educationOptionImages[i]
+                    : item.product
+                ? getProduct(item.product)?.image
+                : undefined,
   }));
   const [whoImg, panelImg, helpImg, faqImg] = pagePhotos(industry.slug, 4, [industry.image]);
 
@@ -107,7 +140,13 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
               ? professionalOptionImages[idx]
               : industry.slug === "food-and-hospitality" && foodHospitalityOptionImages[idx]
                 ? foodHospitalityOptionImages[idx]
-                : p?.image;
+                : industry.slug === "grocery-and-retail" && groceryRetailOptionImages[idx]
+                  ? groceryRetailOptionImages[idx]
+                  : industry.slug === "fuel-and-automotive" && fuelAutomotiveOptionImages[idx]
+                    ? fuelAutomotiveOptionImages[idx]
+                    : industry.slug === "education" && educationOptionImages[idx]
+                      ? educationOptionImages[idx]
+                      : p?.image;
       return p && image ? [{ title: p.name, text: p.summary, href: productHref(p.slug), image, tag: "Insurance" }] : [];
     });
   const industryCards: RelatedCard[] = industry.relatedIndustries.flatMap((slug) => {
@@ -130,7 +169,11 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
               ? "/images/photos/professional-hero.jpg"
               : industry.slug === "food-and-hospitality"
                 ? "/images/photos/food-hospitality-hero.jpg"
-                : industry.image
+                : industry.slug === "grocery-and-retail"
+                  ? "/images/photos/grocery-retail-hero.jpg"
+                  : industry.slug === "education"
+                    ? "/images/photos/education-training-hero.jpg"
+                    : industry.image
         }
         tags={["Industry insurance", "Australia-wide", "General advice and broking"]}
       />
@@ -148,72 +191,119 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
                 ? "/images/photos/professional-who-main.jpg"
                 : industry.slug === "food-and-hospitality"
                   ? "/images/photos/food-hospitality-who-main.jpg"
-                  : whoImg
+                  : industry.slug === "grocery-and-retail"
+                    ? "/images/photos/grocery-retail-who-main.jpg"
+                    : industry.slug === "fuel-and-automotive"
+                      ? "/images/photos/fuel-automotive-who-main.jpg"
+                      : industry.slug === "education"
+                        ? "/images/photos/education-training-who-main.jpg"
+                        : whoImg
         }
         itemImages={
           industry.slug === "transport-and-logistics"
             ? [
-                "/images/photos/transport-who-1.jpg",
-                "/images/photos/transport-who-2.jpg",
-                "/images/photos/transport-who-3.jpg",
-                "/images/photos/transport-who-4.jpg",
-                "/images/photos/transport-who-5.jpg",
-              ]
+              "/images/photos/transport-who-1.jpg",
+              "/images/photos/transport-who-2.jpg",
+              "/images/photos/transport-who-3.jpg",
+              "/images/photos/transport-who-4.jpg",
+              "/images/photos/transport-who-5.jpg",
+            ]
             : industry.slug === "trades-and-construction"
               ? [
-                  "/images/photos/trades-who-1.jpg",
-                  "/images/photos/trades-who-2.jpg",
-                  "/images/photos/trades-who-3.jpg",
-                  "/images/photos/trades-who-4.jpg",
-                  "/images/photos/trades-who-5.jpg",
-                  "/images/photos/trades-who-6.jpg",
-                ]
+                "/images/photos/trades-who-1.jpg",
+                "/images/photos/trades-who-2.jpg",
+                "/images/photos/trades-who-3.jpg",
+                "/images/photos/trades-who-4.jpg",
+                "/images/photos/trades-who-5.jpg",
+                "/images/photos/trades-who-6.jpg",
+              ]
               : industry.slug === "professional-services"
                 ? [
-                    "/images/photos/professional-who-1.jpg",
-                    "/images/photos/professional-who-2.jpg",
-                    "/images/photos/professional-who-3.jpg",
-                    "/images/photos/professional-who-4.jpg",
-                    "/images/photos/professional-who-5.jpg",
-                  ]
+                  "/images/photos/professional-who-1.jpg",
+                  "/images/photos/professional-who-2.jpg",
+                  "/images/photos/professional-who-3.jpg",
+                  "/images/photos/professional-who-4.jpg",
+                  "/images/photos/professional-who-5.jpg",
+                ]
                 : industry.slug === "food-and-hospitality"
                   ? [
-                      "/images/photos/food-hospitality-who-1.jpg",
-                      "/images/photos/food-hospitality-who-2.jpg",
-                      "/images/photos/food-hospitality-who-3.jpg",
-                      "/images/photos/food-hospitality-who-4.jpg",
-                      "/images/photos/food-hospitality-who-5.jpg",
-                      "/images/photos/food-hospitality-who-6.jpg",
+                    "/images/photos/food-hospitality-who-1.jpg",
+                    "/images/photos/food-hospitality-who-2.jpg",
+                    "/images/photos/food-hospitality-who-3.jpg",
+                    "/images/photos/food-hospitality-who-4.jpg",
+                    "/images/photos/food-hospitality-who-5.jpg",
+                    "/images/photos/food-hospitality-who-6.jpg",
+                  ]
+                  : industry.slug === "grocery-and-retail"
+                    ? [
+                      "/images/photos/grocery-retail-who-1.jpg",
+                      "/images/photos/grocery-retail-who-2.jpg",
+                      "/images/photos/grocery-retail-who-3.jpg",
+                      "/images/photos/grocery-retail-who-4.jpg",
+                      "/images/photos/grocery-retail-who-5.jpg",
                     ]
-                  : undefined
+                    : industry.slug === "fuel-and-automotive"
+                      ? [
+                        "/images/photos/fuel-automotive-who-1.jpg",
+                        "/images/photos/fuel-automotive-who-2.jpg",
+                        "/images/photos/fuel-automotive-who-3.jpg",
+                        "/images/photos/fuel-automotive-who-4.jpg",
+                        "/images/photos/fuel-automotive-who-5.jpg",
+                        "/images/photos/fuel-automotive-who-6.jpg",
+                      ]
+                      : industry.slug === "education"
+                        ? [
+                          "/images/photos/education-training-who-1.jpg",
+                          "/images/photos/education-training-who-2.jpg",
+                          "/images/photos/education-training-who-3.jpg",
+                          "/images/photos/education-training-who-4.jpg",
+                        ]
+                        : undefined
         }
         itemDetails={
           industry.slug === "transport-and-logistics"
             ? [
-                "Single-truck operators protecting their prime mover, trailer, income downtime, and public liability on Australian roads.",
-                "Multi-vehicle transport companies managing commercial motor fleets, driver cover, and streamlined single-policy renewals.",
-                "Parcel, express, and last-mile delivery operators covered for vans, goods in transit, and third-party liability.",
-                "Freight forwarders and supply-chain operators safeguarding cargo, warehousing, and contractual transit risks.",
-                "Regional and interstate carriers protected against cargo loss, vehicle damage, and loading-bay incidents.",
-              ]
+              "Single-truck operators protecting their prime mover, trailer, income downtime, and public liability on Australian roads.",
+              "Multi-vehicle transport companies managing commercial motor fleets, driver cover, and streamlined single-policy renewals.",
+              "Parcel, express, and last-mile delivery operators covered for vans, goods in transit, and third-party liability.",
+              "Freight forwarders and supply-chain operators safeguarding cargo, warehousing, and contractual transit risks.",
+              "Regional and interstate carriers protected against cargo loss, vehicle damage, and loading-bay incidents.",
+            ]
             : industry.slug === "trades-and-construction"
               ? [
-                  "Licensed electricians and sparkies covered for public liability, tools, test equipment, and commercial utes.",
-                  "Plumbers, gasfitters, and drainers protected against accidental property damage, faulty workmanship, and tool theft.",
-                  "Carpenters, joiners, and cabinetmakers insuring workshops, portable power tools, and on-site liability.",
-                  "Residential and commercial builders managing contract works, builders warranty, plant, and subcontractor risks.",
-                  "Scaffolders, roofers, and height-access specialists covered for structural assembly, fall risks, and public liability.",
-                  "Project managers and site supervisors protecting multi-trade builds, compliance, and principal-controlled contracts.",
-                ]
-              : industry.slug === "professional-services"
-                ? [
+                "Licensed electricians and sparkies covered for public liability, tools, test equipment, and commercial utes.",
+                "Plumbers, gasfitters, and drainers protected against accidental property damage, faulty workmanship, and tool theft.",
+                "Carpenters, joiners, and cabinetmakers insuring workshops, portable power tools, and on-site liability.",
+                "Residential and commercial builders managing contract works, builders warranty, plant, and subcontractor risks.",
+                "Scaffolders, roofers, and height-access specialists covered for structural assembly, fall risks, and public liability.",
+                "Project managers and site supervisors protecting multi-trade builds, compliance, and principal-controlled contracts.",
+              ]
+                : industry.slug === "professional-services"
+                  ? [
                     "Management, business, and strategy consultants covered for professional indemnity, advice errors, and client claims.",
                     "Engineers, architects, and project designers protected for design liability, site inspections, and contract requirements.",
                     "Accountants, bookkeepers, and financial advisers safeguarding client records, tax advice, and statutory compliance.",
                     "IT consultants, software developers, and tech agencies covered for cyber risks, data breaches, and service delivery.",
                     "Legal, marketing, HR, and specialist advisory firms protected against client disputes, office risks, and liability.",
                   ]
-                : undefined
+                  : industry.slug === "grocery-and-retail"
+                    ? [
+                      "Independent grocers and fresh food stores protecting stock, refrigeration, shopfronts, and customer liability.",
+                      "Supermarkets managing high foot traffic, cold-chain spoilage, glass breakage, and multi-aisle property risks.",
+                      "Convenience stores and corner shops covered for extended trading hours, theft, cash, and everyday liability.",
+                      "Specialty retail shops safeguarding fit-outs, display stock, point-of-sale equipment, and product liability.",
+                      "Shopping centres and retail landlords insuring shared buildings, common areas, and public liability.",
+                    ]
+                    : industry.slug === "fuel-and-automotive"
+                      ? [
+                        "Service stations and fuel forecourts protecting pumps, canopies, convenience stock, and environmental risks.",
+                        "Independent mechanics covered for vehicles in care, faulty workmanship, tools, and workshop liability.",
+                        "Automotive repair and service workshops insuring hoists, diagnostic gear, customer vehicles, and premises.",
+                        "New and used car dealerships safeguarding showroom stock, test drives, transit, and statutory liability.",
+                        "Automatic and hand car washes covered for equipment breakdown, water damage, and customer vehicle claims.",
+                        "Car detailing and paint-protection specialists protected against surface damage, chemicals, and liability.",
+                      ]
+                      : undefined
         }
       />
 
@@ -233,7 +323,13 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
                 ? "/images/photos/professional-how-kooo-helps.jpg"
                 : industry.slug === "food-and-hospitality"
                   ? "/images/photos/food-hospitality-how-kooo-helps.jpg"
-                  : helpImg
+                  : industry.slug === "grocery-and-retail"
+                    ? "/images/photos/grocery-retail-how-kooo-helps.jpg"
+                    : industry.slug === "fuel-and-automotive"
+                      ? "/images/photos/fuel-automotive-how-kooo-helps.jpg"
+                      : industry.slug === "education"
+                        ? "/images/photos/education-training-how-kooo-helps.jpg"
+                        : helpImg
         }
         title="How Kooo helps"
         text={industry.howWeHelp}
@@ -268,7 +364,11 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
                 ? "/images/photos/professional-faq.jpg"
                 : industry.slug === "food-and-hospitality"
                   ? "/images/photos/food-hospitality-faq.jpg"
-                  : faqImg
+                  : industry.slug === "grocery-and-retail"
+                    ? "/images/photos/grocery-retail-faq.jpg"
+                    : industry.slug === "fuel-and-automotive"
+                      ? "/images/photos/fuel-automotive-faq.jpg"
+                      : faqImg
         }
       />
 
