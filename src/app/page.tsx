@@ -62,8 +62,8 @@ export default function Home() {
         text="Kooo Insurance is a brokerage based in Bella Vista, serving businesses and families across Australia. We help you understand your options and choose cover for what matters to you."
         link={{ label: "Meet Kooo Insurance", href: "/about" }} />
       <Faq
-        lead="Frequently asked"
-        accent="questions"
+        lead="Frequently Asked"
+        accent="Questions"
         intro="Answers, contact options and documents, all in one place."
         items={questions}
         fallback={{ label: "Ask our team directly", href: "/contact" }}

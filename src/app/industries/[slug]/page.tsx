@@ -63,6 +63,17 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
     "/images/photos/professional-opt-3.jpg",
     "/images/photos/professional-opt-4.jpg",
     "/images/photos/professional-opt-5.jpg",
+    "/images/photos/professional-opt-6.jpg",
+    "/images/photos/professional-opt-7.jpg",
+  ];
+  const foodHospitalityOptionImages = [
+    "/images/photos/food-hospitality-opt-1.jpg",
+    "/images/photos/food-hospitality-opt-2.jpg",
+    "/images/photos/food-hospitality-opt-3.jpg",
+    "/images/photos/food-hospitality-opt-4.jpg",
+    "/images/photos/food-hospitality-opt-5.jpg",
+    "/images/photos/food-hospitality-opt-6.jpg",
+    "/images/photos/food-hospitality-opt-7.jpg",
   ];
   const insuranceRows = industry.insurance.map((item, i) => ({
     title: item.title,
@@ -75,7 +86,9 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
           ? tradesOptionImages[i]
           : industry.slug === "professional-services" && professionalOptionImages[i]
             ? professionalOptionImages[i]
-            : item.product
+            : industry.slug === "food-and-hospitality" && foodHospitalityOptionImages[i]
+              ? foodHospitalityOptionImages[i]
+              : item.product
               ? getProduct(item.product)?.image
               : undefined,
   }));
@@ -92,7 +105,9 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
             ? tradesOptionImages[idx]
             : industry.slug === "professional-services" && professionalOptionImages[idx]
               ? professionalOptionImages[idx]
-              : p?.image;
+              : industry.slug === "food-and-hospitality" && foodHospitalityOptionImages[idx]
+                ? foodHospitalityOptionImages[idx]
+                : p?.image;
       return p && image ? [{ title: p.name, text: p.summary, href: productHref(p.slug), image, tag: "Insurance" }] : [];
     });
   const industryCards: RelatedCard[] = industry.relatedIndustries.flatMap((slug) => {
@@ -113,7 +128,9 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
             ? "/images/photos/trades-hero.jpg"
             : industry.slug === "professional-services"
               ? "/images/photos/professional-hero.jpg"
-              : industry.image
+              : industry.slug === "food-and-hospitality"
+                ? "/images/photos/food-hospitality-hero.jpg"
+                : industry.image
         }
         tags={["Industry insurance", "Australia-wide", "General advice and broking"]}
       />
@@ -129,7 +146,9 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
               ? "/images/photos/trades-who-main.jpg"
               : industry.slug === "professional-services"
                 ? "/images/photos/professional-who-main.jpg"
-                : whoImg
+                : industry.slug === "food-and-hospitality"
+                  ? "/images/photos/food-hospitality-who-main.jpg"
+                  : whoImg
         }
         itemImages={
           industry.slug === "transport-and-logistics"
@@ -157,7 +176,16 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
                     "/images/photos/professional-who-4.jpg",
                     "/images/photos/professional-who-5.jpg",
                   ]
-                : undefined
+                : industry.slug === "food-and-hospitality"
+                  ? [
+                      "/images/photos/food-hospitality-who-1.jpg",
+                      "/images/photos/food-hospitality-who-2.jpg",
+                      "/images/photos/food-hospitality-who-3.jpg",
+                      "/images/photos/food-hospitality-who-4.jpg",
+                      "/images/photos/food-hospitality-who-5.jpg",
+                      "/images/photos/food-hospitality-who-6.jpg",
+                    ]
+                  : undefined
         }
         itemDetails={
           industry.slug === "transport-and-logistics"
@@ -203,7 +231,9 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
               ? "/images/photos/trades-how-kooo-helps.jpg"
               : industry.slug === "professional-services"
                 ? "/images/photos/professional-how-kooo-helps.jpg"
-                : helpImg
+                : industry.slug === "food-and-hospitality"
+                  ? "/images/photos/food-hospitality-how-kooo-helps.jpg"
+                  : helpImg
         }
         title="How Kooo helps"
         text={industry.howWeHelp}
@@ -234,7 +264,11 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
             ? "/images/photos/transport-faqs.jpg"
             : industry.slug === "trades-and-construction"
               ? "/images/photos/trades-faqs.jpg"
-              : faqImg
+              : industry.slug === "professional-services"
+                ? "/images/photos/professional-faq.jpg"
+                : industry.slug === "food-and-hospitality"
+                  ? "/images/photos/food-hospitality-faq.jpg"
+                  : faqImg
         }
       />
 
