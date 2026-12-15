@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { contact } from "@/content/site";
@@ -28,7 +29,15 @@ export async function generateMetadata({ params }: PageProps<"/industries/[slug]
   };
 }
 
-export default async function IndustryPage({ params }: PageProps<"/industries/[slug]">) {
+export default function IndustryPage({ params }: PageProps<"/industries/[slug]">) {
+  return (
+    <Suspense fallback={null}>
+      <IndustryContent params={params} />
+    </Suspense>
+  );
+}
+
+async function IndustryContent({ params }: { params: PageProps<"/industries/[slug]">["params"] }) {
   const industry = getIndustry((await params).slug);
   if (!industry) notFound();
 
@@ -101,6 +110,28 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
     "/images/photos/education-opt-3.jpg",
     "/images/photos/education-opt-4.jpg",
     "/images/photos/education-opt-5.jpg",
+    "/images/photos/education-opt-6.jpg",
+    "/images/photos/education-opt-7.jpg",
+    "/images/photos/education-opt-8.jpg",
+  ];
+  const healthCareOptionImages = [
+    "/images/photos/health-care-opt-1.jpg",
+    "/images/photos/health-care-opt-2.jpg",
+    "/images/photos/health-care-opt-3.jpg",
+    "/images/photos/health-care-opt-4.jpg",
+    "/images/photos/health-care-opt-5.jpg",
+    "/images/photos/health-care-opt-6.jpg",
+    "/images/photos/health-care-opt-7.jpg",
+    "/images/photos/health-care-opt-8.jpg",
+  ];
+  const worshipCommunityOptionImages = [
+    "/images/photos/worship-community-opt-1.jpg",
+    "/images/photos/worship-community-opt-2.jpg",
+    "/images/photos/worship-community-opt-3.jpg",
+    "/images/photos/worship-community-opt-4.jpg",
+    "/images/photos/worship-community-opt-5.jpg",
+    "/images/photos/worship-community-opt-6.jpg",
+    "/images/photos/worship-community-opt-7.jpg",
   ];
   const insuranceRows = industry.insurance.map((item, i) => ({
     title: item.title,
@@ -121,7 +152,11 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
                   ? fuelAutomotiveOptionImages[i]
                   : industry.slug === "education" && educationOptionImages[i]
                     ? educationOptionImages[i]
-                    : item.product
+                    : industry.slug === "health-and-care" && healthCareOptionImages[i]
+                      ? healthCareOptionImages[i]
+                      : industry.slug === "places-of-worship-and-community" && worshipCommunityOptionImages[i]
+                        ? worshipCommunityOptionImages[i]
+                        : item.product
                 ? getProduct(item.product)?.image
                 : undefined,
   }));
@@ -129,24 +164,29 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
 
   const productCards: RelatedCard[] = [...new Set(industry.insurance.flatMap((i) => (i.product ? [i.product] : [])))]
     .slice(0, 4)
-    .flatMap((slug, idx) => {
+    .flatMap((slug) => {
       const p = getProduct(slug);
+      const optIdx = industry.insurance.findIndex((i) => i.product === slug);
       const image =
-        industry.slug === "transport-and-logistics" && transportOptionImages[idx]
-          ? transportOptionImages[idx]
-          : industry.slug === "trades-and-construction" && tradesOptionImages[idx]
-            ? tradesOptionImages[idx]
-            : industry.slug === "professional-services" && professionalOptionImages[idx]
-              ? professionalOptionImages[idx]
-              : industry.slug === "food-and-hospitality" && foodHospitalityOptionImages[idx]
-                ? foodHospitalityOptionImages[idx]
-                : industry.slug === "grocery-and-retail" && groceryRetailOptionImages[idx]
-                  ? groceryRetailOptionImages[idx]
-                  : industry.slug === "fuel-and-automotive" && fuelAutomotiveOptionImages[idx]
-                    ? fuelAutomotiveOptionImages[idx]
-                    : industry.slug === "education" && educationOptionImages[idx]
-                      ? educationOptionImages[idx]
-                      : p?.image;
+        industry.slug === "transport-and-logistics" && transportOptionImages[optIdx]
+          ? transportOptionImages[optIdx]
+          : industry.slug === "trades-and-construction" && tradesOptionImages[optIdx]
+            ? tradesOptionImages[optIdx]
+            : industry.slug === "professional-services" && professionalOptionImages[optIdx]
+              ? professionalOptionImages[optIdx]
+              : industry.slug === "food-and-hospitality" && foodHospitalityOptionImages[optIdx]
+                ? foodHospitalityOptionImages[optIdx]
+                : industry.slug === "grocery-and-retail" && groceryRetailOptionImages[optIdx]
+                  ? groceryRetailOptionImages[optIdx]
+                  : industry.slug === "fuel-and-automotive" && fuelAutomotiveOptionImages[optIdx]
+                    ? fuelAutomotiveOptionImages[optIdx]
+                    : industry.slug === "education" && educationOptionImages[optIdx]
+                      ? educationOptionImages[optIdx]
+                      : industry.slug === "health-and-care" && healthCareOptionImages[optIdx]
+                        ? healthCareOptionImages[optIdx]
+                        : industry.slug === "places-of-worship-and-community" && worshipCommunityOptionImages[optIdx]
+                          ? worshipCommunityOptionImages[optIdx]
+                          : p?.image;
       return p && image ? [{ title: p.name, text: p.summary, href: productHref(p.slug), image, tag: "Insurance" }] : [];
     });
   const industryCards: RelatedCard[] = industry.relatedIndustries.flatMap((slug) => {
@@ -173,7 +213,11 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
                   ? "/images/photos/grocery-retail-hero.jpg"
                   : industry.slug === "education"
                     ? "/images/photos/education-training-hero.jpg"
-                    : industry.image
+                    : industry.slug === "health-and-care"
+                      ? "/images/photos/health-care-hero.jpg"
+                      : industry.slug === "places-of-worship-and-community"
+                        ? "/images/photos/worship-community-hero.jpg"
+                        : industry.image
         }
         tags={["Industry insurance", "Australia-wide", "General advice and broking"]}
       />
@@ -197,7 +241,13 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
                       ? "/images/photos/fuel-automotive-who-main.jpg"
                       : industry.slug === "education"
                         ? "/images/photos/education-training-who-main.jpg"
-                        : whoImg
+                        : industry.slug === "health-and-care"
+                          ? "/images/photos/health-care-who-main.jpg"
+                          : industry.slug === "places-of-worship-and-community"
+                            ? "/images/photos/worship-community-who-main.jpg"
+                            : industry.slug === "caravan-parks-and-tourism"
+                              ? "/images/photos/caravan-tourism-who-main.jpg"
+                              : whoImg
         }
         itemImages={
           industry.slug === "transport-and-logistics"
@@ -258,7 +308,32 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
                           "/images/photos/education-training-who-3.jpg",
                           "/images/photos/education-training-who-4.jpg",
                         ]
-                        : undefined
+                        : industry.slug === "health-and-care"
+                          ? [
+                            "/images/photos/health-care-who-1.jpg",
+                            "/images/photos/health-care-who-2.jpg",
+                            "/images/photos/health-care-who-3.jpg",
+                            "/images/photos/health-care-who-4.jpg",
+                            "/images/photos/health-care-who-5.jpg",
+                          ]
+                          : industry.slug === "places-of-worship-and-community"
+                            ? [
+                              "/images/photos/worship-community-who-1.jpg",
+                              "/images/photos/worship-community-who-2.jpg",
+                              "/images/photos/worship-community-who-3.jpg",
+                              "/images/photos/worship-community-who-4.jpg",
+                              "/images/photos/worship-community-who-5.jpg",
+                              "/images/photos/worship-community-who-6.jpg",
+                              "/images/photos/worship-community-who-7.jpg",
+                            ]
+                            : industry.slug === "caravan-parks-and-tourism"
+                              ? [
+                                "/images/photos/caravan-tourism-who-1.jpg",
+                                "/images/photos/caravan-tourism-who-2.jpg",
+                                "/images/photos/caravan-tourism-who-3.jpg",
+                                "/images/photos/caravan-tourism-who-4.jpg",
+                              ]
+                              : undefined
         }
         itemDetails={
           industry.slug === "transport-and-logistics"
@@ -303,7 +378,25 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
                         "Automatic and hand car washes covered for equipment breakdown, water damage, and customer vehicle claims.",
                         "Car detailing and paint-protection specialists protected against surface damage, chemicals, and liability.",
                       ]
-                      : undefined
+                      : industry.slug === "health-and-care"
+                        ? [
+                          "Residential and home aged care providers protecting care staff, facilities, medical malpractice, and liability.",
+                          "Registered and unregistered NDIS providers covered for participant support, professional indemnity, and public liability.",
+                          "Disability support and community care services safeguarding in-home care, transport, and staff safety.",
+                          "Physiotherapists, occupational therapists, and allied health clinics insuring treatment liability and practice equipment.",
+                          "Medical practices and clinics protected for clinical malpractice, patient records, cyber risks, and premises.",
+                        ]
+                        : industry.slug === "places-of-worship-and-community"
+                          ? [
+                            "Churches protecting heritage buildings, contents, sound equipment, congregations, and volunteer activities.",
+                            "Mosques safeguarding prayer halls, community spaces, visitor liability, and property assets.",
+                            "Temples insuring sacred spaces, cultural items, festivals, and public gatherings.",
+                            "Religious organisations covered for multi-site operations, officeholders, pastoral care, and liability.",
+                            "Community groups protecting shared halls, local events, equipment, and member activities.",
+                            "Charities safeguarding fundraising events, volunteers, donated goods, and governance responsibilities.",
+                            "Not for profit organisations covered for board liability, volunteer injury, premises, and community programs.",
+                          ]
+                          : undefined
         }
       />
 
@@ -329,7 +422,13 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
                       ? "/images/photos/fuel-automotive-how-kooo-helps.jpg"
                       : industry.slug === "education"
                         ? "/images/photos/education-training-how-kooo-helps.jpg"
-                        : helpImg
+                        : industry.slug === "health-and-care"
+                          ? "/images/photos/health-care-how-kooo-helps.jpg"
+                          : industry.slug === "places-of-worship-and-community"
+                            ? "/images/photos/worship-community-how-kooo-helps.jpg"
+                            : industry.slug === "caravan-parks-and-tourism"
+                              ? "/images/photos/caravan-tourism-how-kooo-helps.jpg"
+                              : helpImg
         }
         title="How Kooo helps"
         text={industry.howWeHelp}
@@ -368,7 +467,13 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
                     ? "/images/photos/grocery-retail-faq.jpg"
                     : industry.slug === "fuel-and-automotive"
                       ? "/images/photos/fuel-automotive-faq.jpg"
-                      : faqImg
+                      : industry.slug === "education"
+                        ? "/images/photos/education-faq.jpg"
+                        : industry.slug === "health-and-care"
+                          ? "/images/photos/health-care-faq.jpg"
+                          : industry.slug === "places-of-worship-and-community"
+                            ? "/images/photos/worship-community-faq.jpg"
+                            : faqImg
         }
       />
 
