@@ -201,8 +201,8 @@ async function IndustryContent({ params }: { params: PageProps<"/industries/[slu
                               : industry.slug === "fitness-and-recreation" && fitnessOptionImages[i]
                                 ? fitnessOptionImages[i]
                                 : item.product
-                                ? getProduct(item.product)?.image
-                                : undefined,
+                                  ? getProduct(item.product)?.image
+                                  : undefined,
   }));
   const [whoImg, panelImg, helpImg, faqImg] = pagePhotos(industry.slug, 4, [industry.image]);
 
