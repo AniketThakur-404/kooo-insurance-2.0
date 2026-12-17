@@ -8,6 +8,8 @@ import { useGSAP } from "@gsap/react";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin, useGSAP);
+  // Phone address bars resize the viewport while scrolling; don't re-measure pinned sections for that.
+  ScrollTrigger.config({ ignoreMobileResize: true });
 }
 
 /** Shared easing so every reveal feels the same. */

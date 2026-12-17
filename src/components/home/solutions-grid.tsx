@@ -62,17 +62,17 @@ function RevealWords({ text, as = "h2", id, className, accent = [], delay = 0 }:
 
 function CategoryCard({ category: c, index }: { category: Category; index: number }) {
   return (
-    <article className="shrink-0 px-6 md:px-8 lg:w-[30vw] lg:px-0 lg:last:mr-12">
+    <article className="solutions-horizontal:w-[min(80vw,clamp(17rem,max(30vw,50svh),36rem))] solutions-horizontal:shrink-0">
       <Link href={`/${c.slug}`} className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-kooo-green">
-        <div className="relative aspect-[4/3] overflow-hidden bg-navy sm:aspect-[4/5] lg:aspect-auto lg:h-[56vh]">
+        <div className="relative aspect-[4/3] overflow-hidden bg-navy solutions-horizontal:aspect-auto solutions-horizontal:h-[min(56svh,calc(100svh-var(--solutions-reserve)))]">
           {/* Wider than the frame so it can drift sideways while the track moves. */}
-          <div data-card-img className="absolute inset-y-0 -inset-x-[12%]">
+          <div data-card-img className="absolute inset-x-0 inset-y-0 solutions-horizontal:-inset-x-[12%]">
             <Image
               src={c.image}
               alt=""
               fill
               loading={index < 2 ? "eager" : undefined}
-              sizes="(min-width: 1024px) 36vw, 100vw"
+              sizes="(min-height: 600px) and (prefers-reduced-motion: no-preference) clamp(22rem, 40vw, 44rem), (min-width: 1280px) calc((100vw - 8rem) / 3), (min-width: 768px) calc((100vw - 6rem) / 2), calc(100vw - 3rem)"
               className="object-cover transition-transform duration-[1600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
             />
           </div>
@@ -86,18 +86,19 @@ function CategoryCard({ category: c, index }: { category: Category; index: numbe
             ↗
           </span>
         </div>
-        <RevealWords as="h3" text={c.name} className="mt-6 text-2xl leading-tight text-navy lg:text-[1.75rem]" />
-        <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink/70 md:text-base">{c.summary}</p>
+        {/* Same height on every card in the sideways track, so the photos all line up at the top. */}
+        <div className="solutions-horizontal:h-[11.5rem]">
+          <RevealWords as="h3" text={c.name} className="mt-6 text-2xl leading-tight text-navy lg:text-[1.75rem]" />
+          <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink/70 md:text-base solutions-horizontal:line-clamp-3">{c.summary}</p>
+        </div>
       </Link>
     </article>
   );
 }
 
-/**
- * Home "Insurance categories": on desktop the section pins and vertical scroll drives the
- * track sideways, with a parallax drift inside each photo and a progress line underneath.
- * Below 1024px (or with reduced motion) the cards simply stack.
- */
+// Keep the pinning query in sync with the solutions-horizontal variant in globals.css.
+const horizontalLayout = "(min-height: 600px) and (prefers-reduced-motion: no-preference)";
+
 export function SolutionsGrid() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -106,13 +107,14 @@ export function SolutionsGrid() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+      mm.add(horizontalLayout, () => {
+        const section = sectionRef.current!;
         const track = trackRef.current!;
-        const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
+        const distance = () => Math.max(0, track.scrollWidth - section.clientWidth);
 
         const tl = gsap.timeline({
           scrollTrigger: {
-            trigger: sectionRef.current,
+            trigger: section,
             start: "top top",
             end: () => `+=${distance()}`,
             pin: true,
@@ -150,13 +152,13 @@ export function SolutionsGrid() {
     <section
       ref={sectionRef}
       aria-labelledby="home-solutions-title"
-      className="relative z-10 overflow-hidden bg-cloud lg:h-screen"
+      className="relative z-10 bg-cloud [--solutions-pb:4.5rem] [--solutions-reserve:25rem] max-md:[--solutions-pb:7.5rem] max-md:[--solutions-reserve:28rem] solutions-horizontal:h-svh solutions-horizontal:overflow-hidden"
     >
       <div
         ref={trackRef}
-        className="flex flex-col gap-12 py-24 lg:h-full lg:w-max lg:flex-row lg:items-center lg:gap-8 lg:py-0 lg:pt-16"
+        className="grid gap-x-8 gap-y-10 px-6 py-16 md:grid-cols-2 md:px-8 xl:grid-cols-3 solutions-horizontal:flex solutions-horizontal:h-full solutions-horizontal:w-max solutions-horizontal:items-center solutions-horizontal:gap-x-[clamp(1.25rem,2.5vw,2rem)] solutions-horizontal:px-[clamp(1.5rem,4vw,3rem)] solutions-horizontal:pt-[6.5rem] solutions-horizontal:pb-[var(--solutions-pb)]"
       >
-        <div className="shrink-0 px-6 md:px-8 lg:w-[38vw] lg:pr-0 lg:pl-12">
+        <div className="col-span-full solutions-horizontal:w-[clamp(16rem,28vw,30rem)] solutions-horizontal:shrink-0">
           <RevealWords
             id="home-solutions-title"
             text="Insurance categories"
@@ -179,7 +181,8 @@ export function SolutionsGrid() {
         ))}
       </div>
 
-      <div className="absolute inset-x-12 bottom-10 hidden h-px bg-navy/15 lg:block">
+      {/* On phones the line sits above the fixed Call / Quote bar. */}
+      <div className="absolute inset-x-[clamp(1.5rem,4vw,3rem)] bottom-[calc(var(--solutions-pb)-2rem)] hidden h-px bg-navy/15 solutions-horizontal:block">
         <div ref={progressRef} className="h-full origin-left scale-x-0 bg-[#124570]" />
       </div>
     </section>

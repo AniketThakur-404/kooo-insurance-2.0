@@ -4,6 +4,13 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Keep this query in sync with the ScrollTrigger setup in solutions-grid.tsx. */
+@custom-variant solutions-horizontal {
+  @media (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -143,6 +150,34 @@
   }
   html {
     @apply font-sans;
+  }
+  /* Nothing should ever scroll the page sideways (vw sizes include the scrollbar width).
+     `clip`, unlike `hidden`, keeps sticky and pinned sections working. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+  /* Page scrollbar in the Kooo colours: navy thumb on a cloud track. */
+  html {
+    scrollbar-color: var(--color-navy) var(--color-cloud);
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-cloud);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-navy);
+    border: 2px solid var(--color-cloud);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-navy-deep);
+  }
+  ::-webkit-scrollbar-button {
+    display: none;
   }
   /* Headings are navy on light sections. A dark section sets `.on-dark`
      so its headings and text switch to white instead of disappearing. */
