@@ -206,7 +206,14 @@ function SolutionCard({ category: c, index, open, onToggle }: CardProps) {
         aria-hidden
         className="absolute inset-0 transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
       >
-        <Image src={c.image} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+        <Image
+          src={c.image}
+          alt=""
+          fill
+          loading={index === 0 ? "eager" : undefined}
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          className="object-cover"
+        />
       </div>
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/20 to-navy/55" />
       <div
@@ -227,7 +234,7 @@ function SolutionCard({ category: c, index, open, onToggle }: CardProps) {
           <p className="hidden translate-y-2 text-[15px] leading-snug sm:text-base sm:leading-relaxed md:text-lg lg:text-xl opacity-0 transition-[opacity,translate] duration-500 group-data-[open=true]:translate-y-0 group-data-[open=true]:opacity-100 pointer-coarse:block">
             {c.summary}
           </p>
-          <ul className="space-y-1 text-[15px] leading-snug sm:space-y-1.5 sm:text-base md:space-y-2 md:text-lg lg:text-xl xl:space-y-2.5 xl:text-[1.4rem]">
+          <ul className="hidden space-y-1 text-[15px] leading-snug group-hover:block group-data-[open=true]:block sm:space-y-1.5 sm:text-base md:space-y-2 md:text-lg lg:text-xl xl:space-y-2.5 xl:text-[1.4rem]">
             {c.items.slice(0, 5).map((item, j) => (
               <li
                 key={item.title}
@@ -263,32 +270,65 @@ export function SolutionsGrid() {
   const ref = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
   const [openCard, setOpenCard] = useState<string | null>(null);
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add(`${showcaseDesktop} and (prefers-reduced-motion: no-preference)`, () => {
-        if (stageRef.current && trackRef.current) {
-          return animateSolutionsShowcase(stageRef.current, trackRef.current);
-        }
-      });
-      mm.add(`${showcaseCompact} and (prefers-reduced-motion: no-preference)`, () => {
-        if (stageRef.current && trackRef.current) {
-          return animateSolutionsShowcase(stageRef.current, trackRef.current, true);
-        }
-      });
-      // Too short for the pinned showcase (e.g. a phone in landscape): cards just fade up.
-      mm.add("(height < 540px) and (prefers-reduced-motion: no-preference)", () => {
-        gsap.utils.toArray<HTMLElement>("[data-card-inner]").forEach((card) => {
-          gsap.from(card, {
-            opacity: 0,
-            y: 60,
-            duration: 1.1,
-            ease: "power4.out",
-            scrollTrigger: { trigger: card, start: "top 90%", once: true },
-          });
+      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+        const stage = stageRef.current;
+        const track = trackRef.current;
+        const progressBar = progressRef.current;
+        if (!stage || !track) return;
+
+        const cards = Array.from(track.querySelectorAll<HTMLElement>("[data-card]"));
+        gsap.set(stage, {
+          height: "auto",
+          overflowX: "clip",
+          overflowY: "visible",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
         });
+        gsap.set(track, {
+          display: "flex",
+          alignItems: "center",
+          width: "max-content",
+          gap: "1.5rem",
+          x: 0,
+        });
+        gsap.set(cards, {
+          width: "min(28vw, 48vh, 24rem)",
+          flexShrink: 0,
+          marginTop: 0,
+        });
+
+        const getTravel = () => Math.max(0, track.scrollWidth - (stage.clientWidth - stage.clientWidth * 0.3));
+
+        const tween = gsap.to(track, {
+          x: () => -getTravel(),
+          ease: "none",
+          scrollTrigger: {
+            trigger: stage,
+            start: "top 104px",
+            end: () => `+=${Math.max(600, getTravel())}`,
+            pin: true,
+            scrub: 0.6,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              if (progressBar) {
+                progressBar.style.transform = `scaleX(${self.progress})`;
+              }
+            },
+          },
+        });
+
+        return () => {
+          tween.scrollTrigger?.kill();
+          tween.kill();
+          gsap.set([stage, track, ...cards], { clearProps: "all" });
+        };
       });
     },
     { scope: ref },
@@ -330,6 +370,9 @@ export function SolutionsGrid() {
               />
             </div>
           ))}
+        </div>
+        <div className="mt-6 hidden h-[3px] w-full overflow-hidden rounded-full bg-navy/15 lg:block">
+          <div ref={progressRef} style={{ transform: "scaleX(0)" }} className="h-full w-full origin-left bg-[#124570]" />
         </div>
       </div>
       </div>

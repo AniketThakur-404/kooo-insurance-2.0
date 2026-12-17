@@ -133,6 +133,42 @@ async function IndustryContent({ params }: { params: PageProps<"/industries/[slu
     "/images/photos/worship-community-opt-6.jpg",
     "/images/photos/worship-community-opt-7.jpg",
   ];
+  const accommodationOptionImages = [
+    "/images/photos/accommodation-opt-1.jpg",
+    "/images/photos/accommodation-opt-2.jpg",
+    "/images/photos/accommodation-opt-3.jpg",
+    "/images/photos/accommodation-opt-4.jpg",
+    "/images/photos/accommodation-opt-5.jpg",
+    "/images/photos/accommodation-opt-6.jpg",
+    "/images/photos/accommodation-opt-7.jpg",
+  ];
+  const caravanTourismOptionImages = [
+    "/images/photos/caravan-tourism-opt-1.jpg",
+    "/images/photos/caravan-tourism-opt-2.jpg",
+    "/images/photos/caravan-tourism-opt-3.jpg",
+    "/images/photos/caravan-tourism-opt-4.jpg",
+    "/images/photos/caravan-tourism-opt-5.jpg",
+    "/images/photos/caravan-tourism-opt-6.jpg",
+    "/images/photos/caravan-tourism-opt-7.jpg",
+  ];
+  const beautyOptionImages = [
+    "/images/photos/beauty-opt-1.jpg",
+    "/images/photos/beauty-opt-2.jpg",
+    "/images/photos/beauty-opt-3.jpg",
+    "/images/photos/beauty-opt-4.jpg",
+    "/images/photos/beauty-opt-5.jpg",
+    "/images/photos/beauty-opt-6.jpg",
+    "/images/photos/beauty-opt-7.jpg",
+  ];
+  const fitnessOptionImages = [
+    "/images/photos/fitness-opt-1.jpg",
+    "/images/photos/fitness-opt-2.jpg",
+    "/images/photos/fitness-opt-3.jpg",
+    "/images/photos/fitness-opt-4.jpg",
+    "/images/photos/fitness-opt-5.jpg",
+    "/images/photos/fitness-opt-6.jpg",
+    "/images/photos/fitness-opt-7.jpg",
+  ];
   const insuranceRows = industry.insurance.map((item, i) => ({
     title: item.title,
     description: item.text,
@@ -156,9 +192,17 @@ async function IndustryContent({ params }: { params: PageProps<"/industries/[slu
                       ? healthCareOptionImages[i]
                       : industry.slug === "places-of-worship-and-community" && worshipCommunityOptionImages[i]
                         ? worshipCommunityOptionImages[i]
-                        : item.product
-                ? getProduct(item.product)?.image
-                : undefined,
+                        : industry.slug === "accommodation" && accommodationOptionImages[i]
+                          ? accommodationOptionImages[i]
+                          : industry.slug === "caravan-parks-and-tourism" && caravanTourismOptionImages[i]
+                            ? caravanTourismOptionImages[i]
+                            : industry.slug === "beauty-and-personal-services" && beautyOptionImages[i]
+                              ? beautyOptionImages[i]
+                              : industry.slug === "fitness-and-recreation" && fitnessOptionImages[i]
+                                ? fitnessOptionImages[i]
+                                : item.product
+                                ? getProduct(item.product)?.image
+                                : undefined,
   }));
   const [whoImg, panelImg, helpImg, faqImg] = pagePhotos(industry.slug, 4, [industry.image]);
 
@@ -186,7 +230,15 @@ async function IndustryContent({ params }: { params: PageProps<"/industries/[slu
                         ? healthCareOptionImages[optIdx]
                         : industry.slug === "places-of-worship-and-community" && worshipCommunityOptionImages[optIdx]
                           ? worshipCommunityOptionImages[optIdx]
-                          : p?.image;
+                          : industry.slug === "accommodation" && accommodationOptionImages[optIdx]
+                            ? accommodationOptionImages[optIdx]
+                            : industry.slug === "caravan-parks-and-tourism" && caravanTourismOptionImages[optIdx]
+                              ? caravanTourismOptionImages[optIdx]
+                              : industry.slug === "beauty-and-personal-services" && beautyOptionImages[optIdx]
+                                ? beautyOptionImages[optIdx]
+                                : industry.slug === "fitness-and-recreation" && fitnessOptionImages[optIdx]
+                                  ? fitnessOptionImages[optIdx]
+                                  : p?.image;
       return p && image ? [{ title: p.name, text: p.summary, href: productHref(p.slug), image, tag: "Insurance" }] : [];
     });
   const industryCards: RelatedCard[] = industry.relatedIndustries.flatMap((slug) => {
@@ -247,7 +299,13 @@ async function IndustryContent({ params }: { params: PageProps<"/industries/[slu
                             ? "/images/photos/worship-community-who-main.jpg"
                             : industry.slug === "caravan-parks-and-tourism"
                               ? "/images/photos/caravan-tourism-who-main.jpg"
-                              : whoImg
+                              : industry.slug === "accommodation"
+                                ? "/images/photos/accommodation-who-main.jpg"
+                                : industry.slug === "beauty-and-personal-services"
+                                  ? "/images/photos/beauty-who-main.jpg"
+                                  : industry.slug === "fitness-and-recreation"
+                                    ? "/images/photos/fitness-who-main.jpg"
+                                    : whoImg
         }
         itemImages={
           industry.slug === "transport-and-logistics"
@@ -333,7 +391,29 @@ async function IndustryContent({ params }: { params: PageProps<"/industries/[slu
                                 "/images/photos/caravan-tourism-who-3.jpg",
                                 "/images/photos/caravan-tourism-who-4.jpg",
                               ]
-                              : undefined
+                              : industry.slug === "accommodation"
+                                ? [
+                                  "/images/photos/accommodation-who-1.jpg",
+                                  "/images/photos/accommodation-who-2.jpg",
+                                  "/images/photos/accommodation-who-3.jpg",
+                                  "/images/photos/accommodation-who-4.jpg",
+                                  "/images/photos/accommodation-who-5.jpg",
+                                ]
+                                : industry.slug === "beauty-and-personal-services"
+                                  ? [
+                                    "/images/photos/beauty-who-1.jpg",
+                                    "/images/photos/beauty-who-2.jpg",
+                                    "/images/photos/beauty-who-3.jpg",
+                                    "/images/photos/beauty-who-4.jpg",
+                                  ]
+                                  : industry.slug === "fitness-and-recreation"
+                                    ? [
+                                      "/images/photos/fitness-who-1.jpg",
+                                      "/images/photos/fitness-who-2.jpg",
+                                      "/images/photos/fitness-who-3.jpg",
+                                      "/images/photos/fitness-who-4.jpg",
+                                    ]
+                                    : undefined
         }
         itemDetails={
           industry.slug === "transport-and-logistics"
@@ -353,50 +433,79 @@ async function IndustryContent({ params }: { params: PageProps<"/industries/[slu
                 "Scaffolders, roofers, and height-access specialists covered for structural assembly, fall risks, and public liability.",
                 "Project managers and site supervisors protecting multi-trade builds, compliance, and principal-controlled contracts.",
               ]
-                : industry.slug === "professional-services"
+              : industry.slug === "professional-services"
+                ? [
+                  "Management, business, and strategy consultants covered for professional indemnity, advice errors, and client claims.",
+                  "Engineers, architects, and project designers protected for design liability, site inspections, and contract requirements.",
+                  "Accountants, bookkeepers, and financial advisers safeguarding client records, tax advice, and statutory compliance.",
+                  "IT consultants, software developers, and tech agencies covered for cyber risks, data breaches, and service delivery.",
+                  "Legal, marketing, HR, and specialist advisory firms protected against client disputes, office risks, and liability.",
+                ]
+                : industry.slug === "grocery-and-retail"
                   ? [
-                    "Management, business, and strategy consultants covered for professional indemnity, advice errors, and client claims.",
-                    "Engineers, architects, and project designers protected for design liability, site inspections, and contract requirements.",
-                    "Accountants, bookkeepers, and financial advisers safeguarding client records, tax advice, and statutory compliance.",
-                    "IT consultants, software developers, and tech agencies covered for cyber risks, data breaches, and service delivery.",
-                    "Legal, marketing, HR, and specialist advisory firms protected against client disputes, office risks, and liability.",
+                    "Independent grocers and fresh food stores protecting stock, refrigeration, shopfronts, and customer liability.",
+                    "Supermarkets managing high foot traffic, cold-chain spoilage, glass breakage, and multi-aisle property risks.",
+                    "Convenience stores and corner shops covered for extended trading hours, theft, cash, and everyday liability.",
+                    "Specialty retail shops safeguarding fit-outs, display stock, point-of-sale equipment, and product liability.",
+                    "Shopping centres and retail landlords insuring shared buildings, common areas, and public liability.",
                   ]
-                  : industry.slug === "grocery-and-retail"
+                  : industry.slug === "fuel-and-automotive"
                     ? [
-                      "Independent grocers and fresh food stores protecting stock, refrigeration, shopfronts, and customer liability.",
-                      "Supermarkets managing high foot traffic, cold-chain spoilage, glass breakage, and multi-aisle property risks.",
-                      "Convenience stores and corner shops covered for extended trading hours, theft, cash, and everyday liability.",
-                      "Specialty retail shops safeguarding fit-outs, display stock, point-of-sale equipment, and product liability.",
-                      "Shopping centres and retail landlords insuring shared buildings, common areas, and public liability.",
+                      "Service stations and fuel forecourts protecting pumps, canopies, convenience stock, and environmental risks.",
+                      "Independent mechanics covered for vehicles in care, faulty workmanship, tools, and workshop liability.",
+                      "Automotive repair and service workshops insuring hoists, diagnostic gear, customer vehicles, and premises.",
+                      "New and used car dealerships safeguarding showroom stock, test drives, transit, and statutory liability.",
+                      "Automatic and hand car washes covered for equipment breakdown, water damage, and customer vehicle claims.",
+                      "Car detailing and paint-protection specialists protected against surface damage, chemicals, and liability.",
                     ]
-                    : industry.slug === "fuel-and-automotive"
+                    : industry.slug === "health-and-care"
                       ? [
-                        "Service stations and fuel forecourts protecting pumps, canopies, convenience stock, and environmental risks.",
-                        "Independent mechanics covered for vehicles in care, faulty workmanship, tools, and workshop liability.",
-                        "Automotive repair and service workshops insuring hoists, diagnostic gear, customer vehicles, and premises.",
-                        "New and used car dealerships safeguarding showroom stock, test drives, transit, and statutory liability.",
-                        "Automatic and hand car washes covered for equipment breakdown, water damage, and customer vehicle claims.",
-                        "Car detailing and paint-protection specialists protected against surface damage, chemicals, and liability.",
+                        "Residential and home aged care providers protecting care staff, facilities, medical malpractice, and liability.",
+                        "Registered and unregistered NDIS providers covered for participant support, professional indemnity, and public liability.",
+                        "Disability support and community care services safeguarding in-home care, transport, and staff safety.",
+                        "Physiotherapists, occupational therapists, and allied health clinics insuring treatment liability and practice equipment.",
+                        "Medical practices and clinics protected for clinical malpractice, patient records, cyber risks, and premises.",
                       ]
-                      : industry.slug === "health-and-care"
+                      : industry.slug === "places-of-worship-and-community"
                         ? [
-                          "Residential and home aged care providers protecting care staff, facilities, medical malpractice, and liability.",
-                          "Registered and unregistered NDIS providers covered for participant support, professional indemnity, and public liability.",
-                          "Disability support and community care services safeguarding in-home care, transport, and staff safety.",
-                          "Physiotherapists, occupational therapists, and allied health clinics insuring treatment liability and practice equipment.",
-                          "Medical practices and clinics protected for clinical malpractice, patient records, cyber risks, and premises.",
+                          "Churches protecting heritage buildings, contents, sound equipment, congregations, and volunteer activities.",
+                          "Mosques safeguarding prayer halls, community spaces, visitor liability, and property assets.",
+                          "Temples insuring sacred spaces, cultural items, festivals, and public gatherings.",
+                          "Religious organisations covered for multi-site operations, officeholders, pastoral care, and liability.",
+                          "Community groups protecting shared halls, local events, equipment, and member activities.",
+                          "Charities safeguarding fundraising events, volunteers, donated goods, and governance responsibilities.",
+                          "Not for profit organisations covered for board liability, volunteer injury, premises, and community programs.",
                         ]
-                        : industry.slug === "places-of-worship-and-community"
+                        : industry.slug === "accommodation"
                           ? [
-                            "Churches protecting heritage buildings, contents, sound equipment, congregations, and volunteer activities.",
-                            "Mosques safeguarding prayer halls, community spaces, visitor liability, and property assets.",
-                            "Temples insuring sacred spaces, cultural items, festivals, and public gatherings.",
-                            "Religious organisations covered for multi-site operations, officeholders, pastoral care, and liability.",
-                            "Community groups protecting shared halls, local events, equipment, and member activities.",
-                            "Charities safeguarding fundraising events, volunteers, donated goods, and governance responsibilities.",
-                            "Not for profit organisations covered for board liability, volunteer injury, premises, and community programs.",
+                            "Hotels protecting multi-storey buildings, guest rooms, dining venues, pools, and 24/7 public liability.",
+                            "Motels safeguarding roadside units, car parks, signage, guest contents, and business interruption.",
+                            "Serviced apartments covered for short-stay furnishings, common areas, water damage, and guest claims.",
+                            "Guesthouses and boutique stays insuring heritage properties, gardens, breakfast service, and host liability.",
+                            "Other accommodation businesses, including eco-retreats and lodges, protected for property and guest risks.",
                           ]
-                          : undefined
+                          : industry.slug === "caravan-parks-and-tourism"
+                            ? [
+                              "Caravan parks protecting powered sites, amenities blocks, kiosks, guest vehicles, and public liability.",
+                              "Holiday parks safeguarding cabins, pools, playgrounds, seasonal income, and storm or bushfire risks.",
+                              "Camping grounds covered for unpowered sites, camp kitchens, bushfire exposure, and visitor injury claims.",
+                              "Tourism operators insuring guided tours, hire equipment, passenger transport, and activity liability.",
+                            ]
+                            : industry.slug === "beauty-and-personal-services"
+                              ? [
+                                "Hairdressers and stylists covered for treatment liability, colour reactions, salon fit-outs, and client slips.",
+                                "Barbershops protecting grooming services, clippers and tools, shopfront glass, and public liability.",
+                                "Beauty salons and skin clinics insuring facials, waxing, nail services, laser treatments, and products.",
+                                "Other personal service businesses, including spas and wellness studios, protected for treatment and premises risks.",
+                              ]
+                              : industry.slug === "fitness-and-recreation"
+                                ? [
+                                  "Gyms and health clubs protecting weights, cardio equipment, 24/7 access facilities, and member liability.",
+                                  "Pilates, yoga, and boutique fitness studios covered for instruction liability, equipment, and premises.",
+                                  "Personal trainers and coaches safeguarding outdoor bootcamps, programming advice, and client injury claims.",
+                                  "Sporting organisations and clubs insuring participants, volunteers, clubhouses, and match-day events.",
+                                ]
+                                : undefined
         }
       />
 
@@ -428,7 +537,13 @@ async function IndustryContent({ params }: { params: PageProps<"/industries/[slu
                             ? "/images/photos/worship-community-how-kooo-helps.jpg"
                             : industry.slug === "caravan-parks-and-tourism"
                               ? "/images/photos/caravan-tourism-how-kooo-helps.jpg"
-                              : helpImg
+                              : industry.slug === "accommodation"
+                                ? "/images/photos/accommodation-how-kooo-helps.jpg"
+                                : industry.slug === "beauty-and-personal-services"
+                                  ? "/images/photos/beauty-how-kooo-helps.jpg"
+                                  : industry.slug === "fitness-and-recreation"
+                                    ? "/images/photos/fitness-how-kooo-helps.jpg"
+                                    : helpImg
         }
         title="How Kooo helps"
         text={industry.howWeHelp}
@@ -473,7 +588,15 @@ async function IndustryContent({ params }: { params: PageProps<"/industries/[slu
                           ? "/images/photos/health-care-faq.jpg"
                           : industry.slug === "places-of-worship-and-community"
                             ? "/images/photos/worship-community-faq.jpg"
-                            : faqImg
+                            : industry.slug === "accommodation"
+                              ? "/images/photos/accommodation-faq.jpg"
+                              : industry.slug === "caravan-parks-and-tourism"
+                                ? "/images/photos/caravan-tourism-faq.jpg"
+                                : industry.slug === "beauty-and-personal-services"
+                                  ? "/images/photos/beauty-faq.jpg"
+                                  : industry.slug === "fitness-and-recreation"
+                                    ? "/images/photos/fitness-faq.jpg"
+                                    : faqImg
         }
       />
 
